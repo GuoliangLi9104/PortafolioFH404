@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Portafolio de Evidencias – FH-404 Cambio Climático y Resiliencia</title>
+  <!-- TailwindCSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script type="module">
+    import { createIcons } from "https://unpkg.com/lucide@0.475.0/dist/esm/lucide.js";
+    window.lucideReady = () => createIcons();
+  </script>
+  <style>
+    html{scroll-behavior:smooth}
+    /* Plegables */
+    details > summary::-webkit-details-marker{display:none}
+    details[open] summary svg{transform:rotate(180deg)}
+    /* Barra de progreso lectura */
+    #progressBar{position:fixed;inset:0 auto auto 0;height:3px;background:#22c55e;transform-origin:0 50%;z-index:60}
+    /* Imprimir en PDF (A4) */
+    @media print{
+      @page{size:A4;margin:1.8cm}
+      nav, #toolbar, #progressBar, .no-print{display:none !important}
+      a[href]:after{content:" (" attr(href) ")"; font-size:.8em}
+      body{color:#000}
+      section{page-break-inside:avoid}
+      .page-break{page-break-before:always}
+      .print-muted{color:#111827!important}
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-100">
+  <!-- Progreso lectura -->
+  <div id="progressBar" style="transform:scaleX(0)"></div>
+
+  <!-- Navbar -->
+  <nav class="sticky top-0 z-50 backdrop-blur bg-white/80 dark:bg-slate-900/70 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center gap-3">
+      <div class="flex items-center gap-2 font-semibold">
+        <span class="inline-flex size-8 items-center justify-center rounded-xl bg-emerald-500 text-white">FH</span>
+        <span>Portafolio de Evidencias</span>
+      </div>
+      <div class="ml-auto flex items-center gap-2" id="toolbar">
+        <div class="relative">
+          <input id="search" type="search" placeholder="Buscar en el portafolio…" class="w-64 md:w-80 pl-10 pr-3 py-2 rounded-xl border border-slate-300/70 dark:border-slate-700/70 bg-white/70 dark:bg-slate-800/70 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+          <svg data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400"></svg>
+        </div>
+        <button id="toggleTheme" class="p-2 rounded-lg border border-slate-300/70 dark:border-slate-700/70 hover:bg-slate-100 dark:hover:bg-slate-800" title="Cambiar tema">
+          <svg data-lucide="moon" class="w-5 h-5"></svg>
+        </button>
+        <a href="#top" class="p-2 rounded-lg border border-slate-300/70 dark:border-slate-700/70 hover:bg-slate-100 dark:hover:bg-slate-800" title="Ir al inicio">
+          <svg data-lucide="file-text" class="w-5 h-5"></svg>
+        </a>
+      </div>
+    </div>
+    <div class="border-t border-slate-100 dark:border-slate-800">
+      <div class="max-w-6xl mx-auto px-4 py-2 text-sm flex gap-4 overflow-x-auto no-print">
+        <a class="hover:text-emerald-600" href="#intro">Introducción</a>
+        <a class="hover:text-emerald-600" href="#objetivos">Objetivos</a>
+        <a class="hover:text-emerald-600" href="#unidades">Unidades</a>
+        <a class="hover:text-emerald-600" href="#foros">Foros</a>
+        <a class="hover:text-emerald-600" href="#proyecto-final">Proyecto Final</a>
+        <a class="hover:text-emerald-600" href="#accion">Acción comunitaria</a>
+        <a class="hover:text-emerald-600" href="#reflexion">Reflexión Final</a>
+        <a class="hover:text-emerald-600" href="#conclusiones">Conclusiones</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <header id="top" class="max-w-6xl mx-auto px-4 py-10">
+    <div class="grid md:grid-cols-2 gap-6 items-center">
+      <div>
+        <h1 class="text-2xl md:text-3xl font-bold leading-tight">
+          Universidad Técnica Nacional · FH-404 <span class="text-emerald-600">Cambio Climático y Resiliencia</span>
+        </h1>
+        <p class="mt-2 text-slate-600 dark:text-slate-300">II-25 · SC-01</p>
+        <div class="mt-4 text-sm text-slate-600 dark:text-slate-300">
+          <p><span class="font-semibold">Estudiante:</span> Guoliang Andrés Li González</p>
+          <p><span class="font-semibold">Fecha:</span> Agosto, 2025</p>
+        </div>
+        <div class="mt-5 flex gap-3 no-print">
+          <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white hover:bg-emerald-700">Imprimir / Guardar PDF</button>
+          <a class="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 inline-flex items-center gap-2"
+             href="Portafolio_CambioClimatico_Completo.docx" target="_blank" rel="noopener">
+            <svg data-lucide="external-link" class="w-4 h-4"></svg> Ver documento fuente (DOCX)
+          </a>
+        </div>
+      </div>
+      <div class="md:justify-self-end">
+        <div class="rounded-2xl p-6 border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-800/50 shadow-sm">
+          <p class="text-sm text-slate-600 dark:text-slate-300">
+            Este portafolio compila evidencias del curso: unidades temáticas, foros, proyecto final e intervención comunitaria,
+            con enfoque en mitigación, adaptación y resiliencia.
+          </p>
+          <ul class="mt-4 text-sm list-disc pl-5 space-y-1 text-slate-600 dark:text-slate-300">
+            <li>Navegación por anclas y buscador en tiempo real</li>
+            <li>Secciones plegables por unidades y foros</li>
+            <li>Enlaces directos a PDFs e imágenes del proyecto</li>
+            <li>Modo claro/oscuro y diseño listo para imprimir</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Introducción -->
+  <main class="max-w-6xl mx-auto px-4 pb-24 space-y-10" id="contentRoot">
+    <section id="intro" class="anchor">
+      <h2 class="text-xl md:text-2xl font-semibold mb-3">Introducción</h2>
+      <p class="text-slate-700 dark:text-slate-200">
+        El presente portafolio recopila aprendizajes, actividades y reflexiones del curso
+        <strong>FH-404 Cambio Climático y Resiliencia</strong>. Integra fundamentos científicos del fenómeno,
+        impactos sectoriales, herramientas de mitigación y adaptación, y una acción comunitaria orientada a la resiliencia.
+      </p>
+      <p class="text-slate-700 dark:text-slate-200 mt-2">
+        La evidencia se organiza por unidades temáticas, foros de discusión, proyecto final e intervención comunitaria.
+        Cada sección incorpora <em>insumos originales</em> (PDFs, imágenes e infografía) y una reflexión que conecta la teoría
+        con el contexto local de Costa Rica para promover decisiones informadas y sostenibles.
+      </p>
+    </section>
+
+    <!-- Objetivos -->
+    <section id="objetivos" class="anchor">
+      <h2 class="text-xl md:text-2xl font-semibold mb-3">Objetivos</h2>
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-5 bg-white/60 dark:bg-slate-800/40">
+          <h3 class="font-semibold mb-2">Objetivo General</h3>
+          <p class="text-slate-700 dark:text-slate-200">
+            Evidenciar el proceso de aprendizaje mediante la presentación de actividades, productos y
+            reflexiones que demuestran comprensión, análisis crítico y capacidad de aplicación.
+          </p>
+        </div>
+        <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-5 bg-white/60 dark:bg-slate-800/40">
+          <h3 class="font-semibold mb-2">Objetivos Específicos</h3>
+          <ul class="list-disc pl-5 space-y-1 text-slate-700 dark:text-slate-200">
+            <li>Documentar el desarrollo de cada unidad con evidencias verificables.</li>
+            <li>Relacionar teoría con casos y acciones de contexto nacional y comunitario.</li>
+            <li>Promover pensamiento crítico sobre mitigación, adaptación y resiliencia.</li>
+            <li>Impulsar el compromiso personal con la acción climática informada y continua.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Unidades (plegables) -->
+    <section id="unidades" class="anchor">
+      <h2 class="text-xl md:text-2xl font-semibold mb-4">Desarrollo por Unidades</h2>
+
+      <!-- Plantilla de unidad -->
+      <template id="unidadTemplate">
+        <details class="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-slate-800/40 mb-3">
+          <summary class="cursor-pointer p-4 flex items-center justify-between">
+            <div>
+              <h3 class="font-semibold text-lg"></h3>
+              <p class="text-sm text-slate-500 dark:text-slate-400"></p>
+            </div>
+            <svg data-lucide="chevron-down" class="w-5 h-5 text-slate-400 transition-transform"></svg>
+          </summary>
+          <div class="px-5 pb-5 space-y-4">
+            <img class="unit-img w-full rounded-xl border border-slate-200 dark:border-slate-700 hidden" alt="">
+            <div class="grid md:grid-cols-2 gap-4">
+              <div>
+                <h4 class="font-semibold mb-1">Temas trabajados</h4>
+                <ul class="list-disc pl-5 text-slate-700 dark:text-slate-200 unit-topics"></ul>
+              </div>
+              <div>
+                <h4 class="font-semibold mb-1">Actividades realizadas</h4>
+                <ul class="list-disc pl-5 text-slate-700 dark:text-slate-200 unit-acts"></ul>
+              </div>
+            </div>
+            <div class="rounded-xl border border-slate-200 dark:border-slate-700 p-4">
+              <h4 class="font-semibold mb-1">Reflexión personal</h4>
+              <p class="text-slate-700 dark:text-slate-200 unit-reflex"></p>
+            </div>
+            <div class="flex flex-wrap gap-2 no-print unit-links"></div>
+          </div>
+        </details>
+      </template>
+
+      <div id="unidadesContainer"></div>
+    </section>
+
+    <!-- Foros -->
+    <section id="foros" class="anchor page-break">
+      <h2 class="text-xl md:text-2xl font-semibold mb-4">Foros</h2>
+      <div class="space-y-4" id="forosContainer"></div>
+    </section>
+
+    <!-- Proyecto Final -->
+    <section id="proyecto-final" class="anchor page-break">
+      <h2 class="text-xl md:text-2xl font-semibold mb-3">Proyecto Final – Infografía de Amenazas en mi zona</h2>
+      <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-5 bg-white/60 dark:bg-slate-800/40 space-y-3">
+        <img src="assets/img/Proyecto Final.jpg" alt="Proyecto Final" class="rounded-xl border border-slate-200 dark:border-slate-700">
+        <p>
+          Se elaboró una infografía con un mapa de <strong>Florencia, Alajuela</strong>, identificando zonas de riesgo
+          por inundación y procesos erosivos en riberas. El trabajo incluyó levantamiento visual, contraste con memoria
+          histórica vecinal y propuestas de intervención para el mantenimiento de cauces y drenajes pluviales.
+        </p>
+        <ul class="list-disc pl-5">
+          <li><strong>Amenaza 1:</strong> Río de Florencia (antes de la rotonda). <em>Medida:</em> muros de contención, limpieza de sedimentos y vegetación ribereña adecuada.</li>
+          <li><strong>Amenaza 2:</strong> Río antes de “la vieja”. <em>Medida:</em> limpieza periódica, rejillas y desagües que eviten taponamientos.</li>
+        </ul>
+        <p class="print-muted"><em>Reflexión:</em> el análisis territorial permitió priorizar acciones prácticas y coordinar actores locales para reducir vulnerabilidades.</p>
+        <div class="flex gap-2 no-print">
+          <a href="assets/pdf/Infografía de Amenazas en mi zona Guoliang Andres Li Gonzalez (1).pdf" target="_blank" class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">
+            <svg data-lucide="external-link" class="w-4 h-4"></svg> Ver infografía (PDF)
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Acción comunitaria -->
+    <section id="accion" class="anchor">
+      <h2 class="text-xl md:text-2xl font-semibold mb-3">Acción de Mitigación Comunitaria – Terrón Limpio</h2>
+      <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-5 bg-white/60 dark:bg-slate-800/40 space-y-3">
+        <p><strong>Título:</strong> Terrón Limpio: Educando para la resiliencia y la acción climática.</p>
+        <p><strong>Lugar:</strong> Escuela Terrón Colorado, San Rafael, Alajuela.</p>
+        <p><strong>Integrantes:</strong> Guoliang Andrés Li González y Jefry Morera Espinoza.</p>
+        <h3 class="font-semibold mt-2">Actividades realizadas</h3>
+        <ul class="list-disc pl-5">
+          <li>Dinámicas lúdicas, cuento interactivo y juego sobre contaminación y reciclaje.</li>
+          <li>Mini jornada de limpieza y juramento ambiental con los niños.</li>
+          <li>Manualidad con materiales reutilizados para reforzar hábitos.</li>
+        </ul>
+        <div class="grid md:grid-cols-3 gap-4">
+          <div class="rounded-xl border border-slate-200 dark:border-slate-700 p-4">
+            <h4 class="font-semibold">Impacto inmediato</h4>
+            <p>Orden y limpieza del entorno escolar; sensibilización sobre separación de residuos.</p>
+          </div>
+          <div class="rounded-xl border border-slate-200 dark:border-slate-700 p-4">
+            <h4 class="font-semibold">Impacto a largo plazo</h4>
+            <p>Replicación de hábitos sostenibles en hogares y comunidad; vínculo con docentes y familias.</p>
+          </div>
+          <div class="rounded-xl border border-slate-200 dark:border-slate-700 p-4">
+            <h4 class="font-semibold">Evidencias</h4>
+            <ul class="list-disc pl-5 text-sm">
+               <li><a href="assets/pdf/Propuesta (1).pdf" target="_blank" class="underline">Propuesta aprobada (PDF)</a></li>
+               <li><a href="assets/powerpoint/Terron Limpio Educando para la resiliencia y la accion climatica[1].pptx  -  Read-Only.pptx" target="_blank" class="underline">Presentación final (PPTX)</a></li>
+               <li><a href="assets/video/Grabación 2025-08-23 143513.mp4" target="_blank" class="underline">Video corto (MP4)</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reflexión y Conclusiones -->
+    <section id="reflexion" class="anchor page-break">
+      <h2 class="text-xl md:text-2xl font-semibold mb-3">Reflexión Final del Curso</h2>
+      <p>
+        El curso FH-404 integró fundamentos científicos, política climática y acción local, fortaleciendo la comprensión
+        de los riesgos y las soluciones basadas en evidencia. La combinación de análisis, foros y trabajo de campo
+        consolidó habilidades de diagnóstico y diseño de intervenciones con enfoque de derechos y equidad.
+      </p>
+    </section>
+
+    <section id="conclusiones" class="anchor">
+      <h2 class="text-xl md:text-2xl font-semibold mb-3">Conclusiones</h2>
+      <ul class="list-disc pl-5 space-y-1">
+        <li>La acción climática efectiva articula compromisos globales con programas locales sostenidos en el tiempo.</li>
+        <li>La resiliencia crece con educación, participación y redes comunitarias que dan continuidad a las iniciativas.</li>
+        <li>Mitigación y adaptación se potencian cuando se planifican de forma integrada y con enfoque territorial.</li>
+        <li>Los foros y el proyecto permiten llevar la teoría a problemas concretos y medir impacto.</li>
+        <li>La intervención comunitaria evidencia el valor del trabajo colaborativo y la corresponsabilidad.</li>
+      </ul>
+    </section>
+
+    <!-- Anexos -->
+    <section id="anexos" class="anchor">
+      <h2 class="text-xl md:text-2xl font-semibold mb-3">Anexos</h2>
+      <div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-5 bg-white/60 dark:bg-slate-800/40 space-y-3">
+        <p class="text-sm text-slate-600 dark:text-slate-300">Archivos de consulta y apoyo:</p>
+        <ul class="list-disc pl-5 text-slate-700 dark:text-slate-200">
+          <li><a href="Portafolio_CambioClimatico_Completo.docx" target="_blank" class="underline">Documento fuente (DOCX)</a></li>
+          <li><a href="assets/pdf/ODS_Sectores_Clima.pdf" target="_blank" class="underline">ODS y Sectores (PDF)</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // ====== Tema (oscuro/claro) ======
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const themeKey = 'fh404-theme';
+    const root = document.documentElement;
+    function applyTheme(mode){
+      if(mode === 'dark'){ root.classList.add('dark'); }
+      else { root.classList.remove('dark'); }
+      window.lucideReady && window.lucideReady();
+    }
+    applyTheme(localStorage.getItem(themeKey) || (prefersDark ? 'dark' : 'light'));
+    document.getElementById('toggleTheme').addEventListener('click', ()=>{
+      const newMode = root.classList.contains('dark') ? 'light' : 'dark';
+      localStorage.setItem(themeKey, newMode);
+      applyTheme(newMode);
+    });
+
+    // ====== Progreso de lectura ======
+    const progressBar = document.getElementById('progressBar');
+    const onScroll = () => {
+      const h = document.documentElement;
+      const scrolled = (h.scrollTop)/(h.scrollHeight - h.clientHeight);
+      progressBar.style.transform = `scaleX(${Math.max(0, Math.min(1, scrolled))})`;
+    };
+    document.addEventListener('scroll', onScroll, {passive:true});
+    onScroll();
+
+    // ====== Datos (contenido) ======
+    const unidades = [
+      {
+        titulo: "Unidad I – Cambio Climático y Resiliencia",
+        subtitulo: "Fundamentos, efecto invernadero y Carta de la Tierra",
+        img: "assets/img/Unidad I.jpg",
+        pdf: "assets/pdf/UNIDAD I Cambio climático y resiliencia.pdf",
+        temas: [
+          "Definición y bases científicas del cambio climático",
+          "Efecto invernadero y balance energético del planeta",
+          "Clima vs. tiempo y variabilidad natural",
+          "Resiliencia social y ecosistémica",
+          "Carta de la Tierra y marco ético"
+        ],
+        actividades: [
+          "Exposición grupal de diapositivas",
+          "Debate guiado sobre efecto invernadero",
+          "Análisis de los principios de la Carta de la Tierra",
+          "Elaboración de cartel comunitario"
+        ],
+        reflexion: "El cambio climático, impulsado por actividades humanas, exige resiliencia y medidas de mitigación. La Carta de la Tierra brinda principios para orientar decisiones personales y colectivas."
+      },
+      {
+        titulo: "Unidad II – Cambio Climático y ODS",
+        subtitulo: "Agenda 2030, evidencias y organismos",
+        img: "assets/img/Unidad II.jpg",
+        pdf: "assets/pdf/Unidad II.pdf",
+        extra: [{label:"ODS/Sectores (PDF)", href:"assets/pdf/ODS_Sectores_Clima.pdf"}],
+        temas: [
+          "Línea del tiempo del cambio climático (hitos científicos y políticos)",
+          "Evidencias: temperatura, glaciares, océanos, nivel del mar",
+          "Retroalimentaciones positivas/negativas",
+          "Organismos internacionales y nacionales",
+          "Agenda 2030 y ODS (enfoque 7, 11, 12, 13 y 15)"
+        ],
+        actividades: [
+          "Presentación de línea del tiempo",
+          "Tabla de sectores vs. ODS",
+          "Discusión sobre gobernanza multinivel"
+        ],
+        reflexion: "Los ODS articulan metas comunes; su cumplimiento requiere coordinación intersectorial, financiamiento y seguimiento continuo."
+      },
+      {
+        titulo: "Unidad III – Impacto del CC y Desastres",
+        subtitulo: "Agua, costas, agro, ciudades, salud, energía, biodiversidad",
+        img: "assets/img/Unidad III.jpg",
+        pdf: "assets/pdf/Unidad III Impacto del cambio climático y los desastres.pdf",
+        temas: [
+          "Riesgos y desastres hidrometeorológicos",
+          "Impactos en recurso hídrico y sistemas costeros",
+          "Seguridad alimentaria y sector agropecuario",
+          "Sistemas urbanos y salud pública",
+          "Sector energético y biodiversidad"
+        ],
+        actividades: [
+          "Exposición de impactos sectoriales",
+          "Debate sobre vulnerabilidad de Costa Rica",
+          "Análisis de noticias/videos recientes"
+        ],
+        reflexion: "Los impactos son desiguales; la gestión del riesgo debe priorizar poblaciones vulnerables y ordenamiento territorial basado en evidencia."
+      },
+      {
+        titulo: "Unidad IV – Mitigación al Cambio Climático",
+        subtitulo: "Medidas, compromisos y programas en CR",
+        img: "assets/img/Unidad VI.jpg", /* en el ZIP viene como Unidad VI.jpg */
+        pdf: "assets/pdf/Unidad IV Mitigacion.pdf",
+        extra: [{label:"Propuesta aprobada (PDF)", href:"assets/pdf/Propuesta (1).pdf"}],
+        temas: [
+          "Concepto y principios de mitigación",
+          "Transporte eficiente, renovables, residuos, agro sostenible",
+          "Inventario Nacional de GEI (Costa Rica)",
+          "CMNUCC, Kioto y París",
+          "Plan de Descarbonización, REDD+ y PSA"
+        ],
+        actividades: [
+          "Exposición sobre medidas y compromisos",
+          "Debate sobre planes nacionales",
+          "Wiki colaborativa (ejemplo: PSA)"
+        ],
+        reflexion: "La mitigación combina acuerdos globales y ejecución local; el PSA destaca como innovación costarricense para conservar bosques y capturar carbono."
+      },
+      {
+        titulo: "Unidad V – Adaptación al Cambio Climático",
+        subtitulo: "Adaptación anticipada/reactiva y casos",
+        img: "", /* si tienes una imagen, pon su ruta aquí */
+        pdf: "assets/pdf/Unidad V Adaptación.pdf",
+        temas: [
+          "Adaptación anticipada y reactiva; límites y oportunidades",
+          "Importancia de datos climáticos y socioeconómicos",
+          "Medidas por sector y soluciones basadas en naturaleza",
+          "Casos exitosos (incluye experiencias en CR)"
+        ],
+        actividades: [
+          "Exposición de medidas y casos",
+          "Aporte en Padlet: EcoSalud en Cuajiniquil"
+        ],
+        reflexion: "La adaptación es técnica y social; requiere gobernanza, financiamiento y participación comunitaria para sostenerse en el tiempo."
+      }
+    ];
+
+    const foros = [
+      {
+        titulo: "Foro 1 – Cambios climáticos en mi lugar de procedencia",
+        img: "assets/img/Foro I.jpg",
+        resumen: "Entrevista a adulta mayor en Ciudad Quesada: lluvias irregulares, noches más cálidas y pérdida de frescura matutina.",
+        puntos: [
+          "Propuesta: campañas de siembra de árboles nativos lideradas por centros educativos.",
+          "Réplica: rescatar memoria histórica y el rol de la juventud en la reforestación."
+        ],
+        reflexion: "El testimonio local confirma cambios percibidos; la educación ambiental y la acción comunitaria son claves para mitigar y adaptarse."
+      },
+      {
+        titulo: "Foro 2 – Inseguridad alimentaria y cambio climático",
+        img: "assets/img/Foro II.jpg",
+        resumen: "Sequías/lluvias extremas y plagas alteran la producción, encarecen alimentos y afectan la nutrición.",
+        puntos: [
+          "Menor producción eleva precios y limita acceso a alimentos básicos.",
+          "Mayor consumo de ultraprocesados por costo/disp. genera riesgos nutricionales."
+        ],
+        reflexion: "Se requieren políticas integrales: apoyo a productores, cadenas cortas, educación nutricional y protección social."
+      }
+    ];
+
+    // ====== Render Unidades ======
+    const uTpl = document.getElementById('unidadTemplate');
+    const uBox = document.getElementById('unidadesContainer');
+
+    unidades.forEach(u=>{
+      const node = uTpl.content.cloneNode(true);
+      node.querySelector('h3').textContent = u.titulo;
+      node.querySelector('p').textContent = u.subtitulo;
+
+      // Imagen (si existe)
+      const imgEl = node.querySelector('.unit-img');
+      if(u.img){
+        imgEl.src = u.img;
+        imgEl.alt = u.titulo;
+        imgEl.classList.remove('hidden');
+      }
+
+      // Temas
+      const topics = node.querySelector('.unit-topics');
+      u.temas.forEach(t=> {
+        const li = document.createElement('li'); li.textContent = t; topics.appendChild(li);
+      });
+
+      // Actividades
+      const acts = node.querySelector('.unit-acts');
+      u.actividades.forEach(a=>{
+        const li = document.createElement('li'); li.textContent = a; acts.appendChild(li);
+      });
+
+      // Reflexión
+      node.querySelector('.unit-reflex').textContent = u.reflexion;
+
+      // Enlaces (PDF principal + extras)
+      const linksBox = node.querySelector('.unit-links');
+      if(u.pdf){
+        const a = document.createElement('a');
+        a.href = u.pdf; a.target = "_blank"; a.rel = "noopener";
+        a.className = "inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800";
+        a.innerHTML = `<svg data-lucide="file-text" class="w-4 h-4"></svg> Ver evidencia (PDF)`;
+        linksBox.appendChild(a);
+      }
+      if(Array.isArray(u.extra)){
+        u.extra.forEach(ex=>{
+          const a = document.createElement('a');
+          a.href = ex.href; a.target = "_blank"; a.rel = "noopener";
+          a.className = "inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800";
+          a.innerHTML = `<svg data-lucide="file-text" class="w-4 h-4"></svg> ${ex.label}`;
+          linksBox.appendChild(a);
+        });
+      }
+
+      // Botón copiar referencia
+      const copyBtn = document.createElement('button');
+      copyBtn.className = "inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800";
+      copyBtn.innerHTML = `<svg data-lucide="copy" class="w-4 h-4"></svg> Copiar referencia`;
+      copyBtn.addEventListener('click', ()=>{
+        const ref = `${u.titulo} — ${u.pdf ? u.pdf.split('/').pop() : 'Evidencia'}`;
+        navigator.clipboard.writeText(ref).then(()=> alert('Referencia copiada ✅'));
+      });
+      linksBox.appendChild(copyBtn);
+
+      uBox.appendChild(node);
+    });
+
+    // ====== Render Foros ======
+    const forosBox = document.getElementById('forosContainer');
+    foros.forEach(f=>{
+      const card = document.createElement('article');
+      card.className = "rounded-2xl border border-slate-200 dark:border-slate-800 p-5 bg-white/60 dark:bg-slate-800/40";
+      card.innerHTML = `
+        <h3 class="font-semibold text-lg mb-1">${f.titulo}</h3>
+        ${f.img ? `<img src="${f.img}" alt="${f.titulo}" class="rounded-xl border border-slate-200 dark:border-slate-700 mb-3">` : ""}
+        <p class="text-slate-700 dark:text-slate-200">${f.resumen}</p>
+        <ul class="list-disc pl-5 my-2">${f.puntos.map(p=>`<li>${p}</li>`).join('')}</ul>
+        <p class="print-muted"><em>Reflexión:</em> ${f.reflexion}</p>
+      `;
+      forosBox.appendChild(card);
+    });
+
+    // ====== Buscador ======
+    const search = document.getElementById('search');
+    const contentRoot = document.getElementById('contentRoot');
+    let lastQuery = '';
+    function filter(q){
+      const norm = s => s.toLowerCase().normalize('NFD').replace(/\p{Diacritic}/gu,'');
+      const query = norm(q);
+      [...contentRoot.querySelectorAll('section, details, article, li, p, h1, h2, h3, h4')].forEach(el=>{
+        if(!query){ el.classList.remove('hidden'); return; }
+        const text = norm(el.textContent || '');
+        if(text.includes(query)) el.classList.remove('hidden');
+        else {
+          if(el.querySelector(':scope *:not(.hidden)')) el.classList.remove('hidden');
+          else el.classList.add('hidden');
+        }
+      });
+    }
+    search.addEventListener('input', (e)=>{
+      const q = e.target.value.trim();
+      if(q === lastQuery) return;
+      lastQuery = q;
+      filter(q);
+    });
+
+    // Inicializar iconos
+    window.lucideReady && window.lucideReady();
+  </script>
+</body>
+</html>
